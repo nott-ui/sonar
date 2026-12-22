@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sonar">
+<meta name="theme-color" content="#121214">
+<title>Sonar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+  <header>
+    <h1 id="heading">Sua biblioteca</h1>
+    <button id="add" class="pill">+ Adicionar</button>
+  </header>
+  <input id="files" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.aif,.aiff" hidden>
+  <input id="coverFile" type="file" accept="image/*" hidden>
+  <input id="search" type="search" placeholder="Buscar música, artista ou álbum" autocomplete="off">
+  <nav id="tabs">
+    <button data-tab="songs" class="on">Músicas</button>
+    <button data-tab="albums">Álbuns</button>
+    <button data-tab="artists">Artistas</button>
+    <button data-tab="playlists">Playlists</button>
+  </nav>
+  <div id="status" hidden></div>
+  <section id="view"></section>
+</main>
+
+<div id="mini" hidden>
+  <div id="miniBar"><i></i></div>
+  <img id="miniArt" alt="">
+  <div class="txt"><b id="miniTitle"></b><span id="miniArtist"></span></div>
+  <button id="miniPlay" aria-label="Tocar ou pausar"></button>
+  <button id="miniNext" aria-label="Próxima"></button>
+</div>
+
+<div id="player">
+  <div class="top"><button id="close" aria-label="Fechar">⌄</button><span id="from"></span><button id="more" aria-label="Opções">⋯</button></div>
+  <img id="art" alt="Capa">
+  <div class="info"><div class="txt"><b id="title"></b><span id="artist"></span></div><button id="like" aria-label="Curtir">♡</button></div>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição">
+  <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  <div class="controls">
+    <button id="shuffle" aria-label="Aleatório"></button>
+    <button id="prev" aria-label="Anterior"></button>
+    <button id="play" aria-label="Tocar ou pausar"></button>
+    <button id="next" aria-label="Próxima"></button>
+    <button id="repeat" aria-label="Repetir"></button>
+  </div>
+</div>
+
+<div id="sheet" hidden><div class="panel"></div></div>
+<div id="toast" hidden></div>
+<script src="meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
